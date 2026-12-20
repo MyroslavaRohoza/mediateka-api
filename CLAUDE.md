@@ -5,6 +5,7 @@ REST API for a personal list of books, movies, series and games. Express 5, Pris
 ## Docs
 
 - `PRD.md`: the product, its features, business rules and open questions. Read it before you change behavior, add an endpoint or field, or touch rating, status or completion logic. When a task depends on an open question, ask the user before you pick an answer.
+- `ROADMAP.md`: planned tasks in priority order. Read it when you pick the next task or plan new work.
 
 ## Checks
 
