@@ -47,7 +47,7 @@ Mediateka has no frontend, so clients work with the REST API directly. This feat
 
 ## Edge cases
 
-- **`docs/openapi.yaml` is missing or invalid:** the server starts and the API works as usual, `/docs` and `/docs/openapi.yaml` answer with an error, and the server logs the problem at startup.
+- **`docs/openapi.yaml` is missing or invalid:** the server starts and the API works as usual, every address under `/docs` answers 503 with `{ "message": "API documentation is unavailable" }`, and the server logs the problem at startup.
 - **Demo data not loaded:** the prefilled login answers 401.
 - **Not logged in:** media requests from the page answer 401, the same as from any other client.
 - **Demo email used to register while the demo data is loaded:** the answer is 409.

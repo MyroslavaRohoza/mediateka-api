@@ -41,7 +41,13 @@ Stack: Node.js 24, Express 5, Prisma 7 with SQLite, Zod 4.
 | ------------------ | ------------- |
 | `demo@example.com` | `password123` |
 
-The demo user has 44 media items.
+The demo user has 44 media items. Its password is public, so load the demo data only on your own computer, never on a public server.
+
+## API documentation
+
+Open `http://localhost:3000/docs` while the server runs. The page describes every endpoint and lets you send requests: log in with the prefilled demo user, then try the other endpoints. The requests are real and change your data.
+
+The description file is `docs/openapi.yaml`, also served at `http://localhost:3000/docs/openapi.yaml` for import into other tools. It is generated from the routes and Zod schemas: after you change an endpoint, run `npm run docs:generate`. `npm test` fails while the file is out of date.
 
 ## Try it with curl
 
@@ -87,16 +93,17 @@ curl.exe -b cookies.txt http://localhost:3000/media
 
 ## Scripts
 
-| Script                 | What it does                                                   |
-| ---------------------- | -------------------------------------------------------------- |
-| `npm run setup`        | Creates `.env`, installs packages, generates the Prisma client |
-| `npm run db:reset`     | Deletes all data, applies migrations, loads the seed           |
-| `npm run dev`          | Starts the server and restarts it on file changes              |
-| `npm test`             | Runs the tests in `src/` on a separate database, `test.db`     |
-| `npm run lint`         | Runs ESLint                                                    |
-| `npm run typecheck`    | Runs the TypeScript compiler without output                    |
-| `npm run format`       | Formats the files with Prettier                                |
-| `npm run format:check` | Checks the formatting with Prettier                            |
+| Script                  | What it does                                                   |
+| ----------------------- | -------------------------------------------------------------- |
+| `npm run setup`         | Creates `.env`, installs packages, generates the Prisma client |
+| `npm run db:reset`      | Deletes all data, applies migrations, loads the seed           |
+| `npm run dev`           | Starts the server and restarts it on file changes              |
+| `npm run docs:generate` | Regenerates `docs/openapi.yaml` from the routes and schemas    |
+| `npm test`              | Runs the tests in `src/` on a separate database, `test.db`     |
+| `npm run lint`          | Runs ESLint                                                    |
+| `npm run typecheck`     | Runs the TypeScript compiler without output                    |
+| `npm run format`        | Formats the files with Prettier                                |
+| `npm run format:check`  | Checks the formatting with Prettier                            |
 
 ## Note
 
