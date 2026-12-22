@@ -149,8 +149,15 @@ export const routeDocs: Record<string, RouteDoc> = {
   "GET /media": {
     tag: "Media",
     summary: "List your items",
-    description:
-      "Lists your items, newest first. Unknown query parameters are ignored: `/media?type=book` returns the unfiltered list.",
+    description: [
+      "Lists your items, newest first.",
+      "",
+      "`sort=rating` sorts them by rating: `order=desc` (the default) puts 5 first, `order=asc` puts 1 first. Unrated items always come last, and items with the same rating come newest first. `sort` and `order` accept any case. The status filter applies before sorting, and pages split the sorted list.",
+      "",
+      "Answers 400: a `sort` other than `rating`, an `order` other than `asc` or `desc`, an empty value, a repeated parameter, or `order` without `sort=rating`.",
+      "",
+      "Unknown query parameters are ignored: `/media?type=book` returns the unfiltered list.",
+    ].join("\n"),
     responses: {
       200: {
         description: "One page of your items.",
