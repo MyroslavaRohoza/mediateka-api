@@ -9,7 +9,7 @@ Mediateka is a backend API for one person's media list: the books, movies, serie
 - **Account:** register with email and password, log in, log out, and get the current user. Sessions are cookie-based.
 - **Media list:** create, read, update and delete items in your own list.
   - Each item has a title, a type (book, movie, series or game) and a status (planned, in_progress or completed). Completed items also have a rating and a completion date.
-- **Browsing:** list your items newest first or sort them by rating with unrated items last, filter by status, and page through the results.
+- **Browsing:** list your items newest first or sort them by rating with unrated items last, filter by status and by type, and page through the results.
 - **API documentation:** a page at `/docs`, open without login, describes every endpoint and lets you send requests from it. The description file is served at `/docs/openapi.yaml`.
 
 The product has no other features.

@@ -152,11 +152,13 @@ export const routeDocs: Record<string, RouteDoc> = {
     description: [
       "Lists your items, newest first.",
       "",
-      "`sort=rating` sorts them by rating: `order=desc` (the default) puts 5 first, `order=asc` puts 1 first. Unrated items always come last, and items with the same rating come newest first. `sort` and `order` accept any case. The status filter applies before sorting, and pages split the sorted list.",
+      "`type` keeps only the items of one type: `book`, `movie`, `series` or `game`, in any case. With `status` too, items must match both.",
       "",
-      "Answers 400: a `sort` other than `rating`, an `order` other than `asc` or `desc`, an empty value, a repeated parameter, or `order` without `sort=rating`.",
+      "`sort=rating` sorts them by rating: `order=desc` (the default) puts 5 first, `order=asc` puts 1 first. Unrated items always come last, and items with the same rating come newest first. `sort` and `order` accept any case. The `status` and `type` filters apply before sorting, pages split the sorted list, and the totals count only the matching items.",
       "",
-      "Unknown query parameters are ignored: `/media?type=book` returns the unfiltered list.",
+      "Answers 400: a `type` other than the four types, a `sort` other than `rating`, an `order` other than `asc` or `desc`, an empty value, a repeated parameter, or `order` without `sort=rating`. A bad `type` answer lists the allowed types.",
+      "",
+      "Unknown query parameters are ignored: `/media?colour=red` returns the unfiltered list.",
     ].join("\n"),
     responses: {
       200: {

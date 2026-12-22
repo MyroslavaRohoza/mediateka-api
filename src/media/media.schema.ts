@@ -30,27 +30,46 @@ export const updateMediaSchema = z
 
 // Matches the values in any case. A preprocess, unlike a pipe, keeps the
 // enum values in the OpenAPI description.
-function caseInsensitiveEnum<const T extends readonly [string, ...string[]]>(
-  values: T,
-) {
+function caseInsensitive<T extends z.ZodType>(schema: T) {
   return z.preprocess(
     (value) => (typeof value === "string" ? value.toLowerCase() : value),
-    z.enum(values, {
-      // A repeated query parameter arrives as an array.
-      error: (issue) =>
-        Array.isArray(issue.input)
-          ? "Give this parameter only once"
-          : undefined,
-    }),
+    schema,
   );
 }
 
-export const mediaSortSchema = caseInsensitiveEnum(["rating"]);
-export const mediaOrderSchema = caseInsensitiveEnum(["asc", "desc"]);
+// A repeated query parameter arrives as an array. Other issues keep Zod's
+// own message.
+function repeatedParamError(message = "Give this parameter only once") {
+  return (issue: { input?: unknown }) =>
+    Array.isArray(issue.input) ? message : undefined;
+}
+
+const mediaTypeValues = Object.values(MediaType);
+// "book, movie, series or game"
+const mediaTypeList = `${mediaTypeValues.slice(0, -1).join(", ")} or ${mediaTypeValues.at(-1)}`;
+
+export const mediaSortSchema = caseInsensitive(
+  z.enum(["rating"], { error: repeatedParamError() }),
+);
+export const mediaOrderSchema = caseInsensitive(
+  z.enum(["asc", "desc"], { error: repeatedParamError() }),
+);
+export const mediaTypeFilterSchema = caseInsensitive(
+  z.enum(MediaType, {
+    error: repeatedParamError(
+      `Give this parameter only once: ${mediaTypeList}`,
+    ),
+  }),
+);
 
 export const listMediaQuerySchema = z
   .object({
     status: mediaStatusSchema.optional(),
+    type: mediaTypeFilterSchema
+      .optional()
+      .describe(
+        `Only items of this type: ${mediaTypeList}. One type per request; any case is accepted. Combines with \`status\`: items must match both.`,
+      ),
     page: z.coerce.number().int().min(1).default(1),
     perPage: z.coerce.number().int().min(1).max(100).default(20),
     sort: mediaSortSchema
@@ -77,6 +96,7 @@ export const mediaIdParamsSchema = z.object({
 });
 
 export type MediaStatusValue = z.infer<typeof mediaStatusSchema>;
+export type MediaTypeValue = z.infer<typeof mediaTypeSchema>;
 export type MediaSortValue = z.infer<typeof mediaSortSchema>;
 export type MediaOrderValue = z.infer<typeof mediaOrderSchema>;
 export type CreateMediaInput = z.infer<typeof createMediaSchema>;
