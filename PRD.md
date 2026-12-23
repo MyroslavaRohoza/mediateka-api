@@ -44,26 +44,6 @@ These rules come from the current code. The user has not confirmed them:
 10. A session lasts 7 days.
     - Source: `SESSION_TTL_MS` in `src/auth/auth.service.ts:9`, used for the session in `src/auth/auth.service.ts:32` and the cookie in `src/middleware/authenticate.ts:27`; expired sessions are refused in `src/auth/auth.service.ts:91`.
 
-### Browsing rules
-
-The user decided these rules in the feature specs.
-
-11. Without `sort`, the list is newest first.
-    - Source: `NEWEST_FIRST` in `src/media/media.service.ts:40-43`, `src/media/media.service.ts:53`. Spec: `specs/sort-by-rating.md`.
-12. `sort=rating` orders by rating, `desc` by default or `asc` with `order`. Unrated items come last in both directions. Equal ratings come newest first. `order` works only with `sort=rating`.
-    - Source: `src/media/media.service.ts:45-54`, `src/media/media.schema.ts:51-56`, `:75-92`. Spec: `specs/sort-by-rating.md`.
-13. `type` filters the list by one type per request, in any case. An unknown or repeated type answers 400.
-    - Source: `src/media/media.schema.ts:57-63`, `:68-72`. Spec: `specs/filter-by-type.md`.
-14. The `status` and `type` filters combine: items must match both. Sorting and pages apply to the filtered items, and `totalItems` and `totalPages` count only them.
-    - Source: `src/media/media.service.ts:68-85`. Spec: `specs/filter-by-type.md`.
-15. A page holds 1–100 items, 20 by default; pages start at 1.
-    - Source: `src/media/media.schema.ts:73-74`.
-
-### Documentation rules
-
-16. The documentation page at `/docs` and the description at `/docs/openapi.yaml` open without login. If the description file is missing or invalid, the API keeps working and `/docs` answers 503.
-    - Source: `src/app.ts:32` (no `authenticate`), `src/docs/docs.router.ts:78-107`. Spec: `specs/api-docs.md`.
-
 ## Open questions
 
 The user has not answered these questions. Until they do, keep the current behavior, shown in brackets.
