@@ -37,15 +37,15 @@ Each feature folder (`src/auth/`, `src/media/`) holds a router, controller, serv
 - **Completion state:** `applyCompletionRule` in `src/media/completion-rule.ts`. It is the single source of truth for `status`, `rating` and `completedAt`.
 - **Errors:**
   - Throw `http-errors` (`createError(404, ...)`) or a `ZodError`. `src/middleware/error-handler.ts` turns them into `{ message, errors }`.
-  - Prisma `P2002` becomes 409 (`src/auth/auth.service.ts:50`). Prisma `P2025` becomes 404 (`src/media/media.service.ts:111`).
+  - Prisma `P2002` becomes 409 (`src/auth/auth.service.ts:50`). Prisma `P2025` becomes 404 (`src/media/media.service.ts:135`).
 - **Env:** use `env` from `src/config/env.ts`; it is Zod-validated. Add a new variable to its schema and to `.env.example`.
 
 ## Traps
 
-- **Media writes:** every write that sets `status` or `rating` goes through `applyCompletionRule` (as `create` and `update` do in `src/media/media.service.ts:82,101`).
+- **Media writes:** every write that sets `status` or `rating` goes through `applyCompletionRule` (as `create` and `update` do in `src/media/media.service.ts:104,123`).
   - The database enforces none of the rules. It has no CHECK on the rating range, the enum values, or rating being completed-only.
   - `completedAt` is set by the server only.
-- **Ownership:** every media query filters by `userId` from `getAuthUser(res)`. Another user's item answers 404, the same as a missing item (`src/media/media.service.ts:66-125`).
+- **Ownership:** every media query filters by `userId` from `getAuthUser(res)`. Another user's item answers 404, the same as a missing item (`src/media/media.service.ts:64-148`).
 - **Imports** carry the `.ts` extension. Only erasable TypeScript syntax is allowed (`erasableSyntaxOnly` in `tsconfig.json`). Use union types instead of `enum`, and plain fields instead of parameter properties.
 - **Prisma client:**
   - It is generated into `generated/prisma/`, which is git-ignored and lint-ignored.
